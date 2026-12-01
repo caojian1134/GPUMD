@@ -101,6 +101,11 @@ COMPUTE_COMMAND_CASES = [
         run_in_lines=[('compute_orientorder', [10, 'cutoff', SAFE_CUTOFF, 1, 4, 0, 0, 0])],
         expected_output_files=['orientorder.out']),
     CommandIOCase(
+        name='compute_ws',
+        run_in_lines=[('compute_ws', [BASE_N_STEPS, 'model.xyz', 'events', 0])],
+        expected_output_files=['ws.out'],
+        parse_check=lambda p: _check_columns(p, ncols=16)),
+    CommandIOCase(
         name='compute', n_groups=1, run_in_lines=[('compute', [0, 1, 1, 'temperature'])],
         expected_output_files=['compute.out'], parse_check=lambda p: _check_columns(p, ncols=3)),
     CommandIOCase(
@@ -142,6 +147,8 @@ TOO_LONG_SAMPLING_INTERVALS = [
      'RDF sampling interval should not exceed the number of MD steps'),
     ('compute_angular_rdf', [RDF_CUTOFF, 21, 21, BASE_N_STEPS + 1],
      'Angular RDF sampling interval should not exceed the number of MD steps'),
+    ('compute_ws', [BASE_N_STEPS + 1, 'model.xyz'],
+     'WS sampling interval should not exceed the number of MD steps'),
 ]
 
 

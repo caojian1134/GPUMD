@@ -267,6 +267,10 @@ Actions
      - Compute the radial distribution function (:term:`RDF`)
      - No
      - No
+   * - :ref:`compute_ws <kw_compute_ws>`
+     - Compute Wigner-Seitz lattice occupancy and defect hop statistics
+     - No
+     - No
    * - :ref:`compute_xrd <kw_compute_xrd>`
      - Compute kinematic X-ray diffraction intensities
      - No
