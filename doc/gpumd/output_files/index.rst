@@ -189,6 +189,10 @@ A file page describes its columns, units, and any headers or blocks needed to se
      - :ref:`compute_cna <kw_compute_cna>`
      - Crystal structure counts from Common Neighbor Analysis
      - Append
+   * - :ref:`ws.out <ws_out>`
+     - :ref:`compute_ws <kw_compute_ws>`
+     - Wigner-Seitz lattice occupancy, hop events, and defect recovery statistics
+     - Append
    * - :ref:`shock-wave histogram files <shock_nemd_hist_out>`
      - :ref:`dump_shock_nemd <kw_dump_shock_nemd>`
      - ``temperature_hist.txt``, stress, density, and particle-velocity profiles
@@ -254,6 +258,7 @@ A file page describes its columns, units, and any headers or blocks needed to se
    orientorder_out
    sro_out
    cna_out
+   ws_out
 
 .. _replica_output_files:
 

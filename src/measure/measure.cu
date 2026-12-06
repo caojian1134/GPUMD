@@ -58,6 +58,7 @@ Major contributors:
 #include "measure/structure/orientorder.cuh"
 #include "measure/structure/rdf.cuh"
 #include "measure/structure/sro.cuh"
+#include "measure/structure/wigner_seitz.cuh"
 #include "measure/structure/xrd.cuh"
 #include "measure/transport/hac.cuh"
 #include "measure/transport/hnemd_kappa.cuh"
@@ -197,6 +198,10 @@ bool Measure::parse_action(
   } else if (tokens[0] == "compute_cna") {
     std::unique_ptr<Action> action;
     action.reset(new CNA(tokens, group));
+    actions_.emplace_back(std::move(action));
+  } else if (tokens[0] == "compute_ws") {
+    std::unique_ptr<Action> action;
+    action.reset(new WignerSeitz(tokens, atom));
     actions_.emplace_back(std::move(action));
   } else if (tokens[0] == "compute_xrd") {
     actions_.emplace_back(new XRD(tokens, group));

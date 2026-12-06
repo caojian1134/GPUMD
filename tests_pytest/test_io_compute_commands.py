@@ -82,6 +82,11 @@ COMPUTE_COMMAND_CASES = [
         expected_output_files=['cna.out'],
         parse_check=lambda p: _check_columns(p, ncols=8)),
     CommandIOCase(
+        name='compute_ws',
+        run_in_lines=[('compute_ws', [BASE_N_STEPS, 'model.xyz', 'events', 0])],
+        expected_output_files=['ws.out'],
+        parse_check=lambda p: _check_columns(p, ncols=16)),
+    CommandIOCase(
         # interval must be small enough to actually sample within io_helpers.BASE_N_STEPS, or
         # adf.out is silently written empty rather than erroring (confirmed against the real
         # binary).
@@ -152,6 +157,8 @@ TOO_LONG_SAMPLING_INTERVALS = [
      'RDF sampling interval should not exceed the number of MD steps'),
     ('compute_angular_rdf', [RDF_CUTOFF, 21, 21, BASE_N_STEPS + 1],
      'Angular RDF sampling interval should not exceed the number of MD steps'),
+    ('compute_ws', [BASE_N_STEPS + 1, 'model.xyz'],
+     'WS sampling interval should not exceed the number of MD steps'),
 ]
 
 
